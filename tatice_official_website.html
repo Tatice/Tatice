@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TATICE - 공식 홈페이지</title>
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --tatice-navy: #083a5a; /* 메인 다크 블루 (로고 배경과 통일) */
+      --tatice-cream: #f2e7cf; /* 로고 글자 색상 계열 */
+      --tatice-light: #5aa1d8; /* 라이트 블루(포인트) */
+      --glass: rgba(255,255,255,0.05);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      background:var(--tatice-navy);
+      color:var(--tatice-cream);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    .site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 28px;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      position:sticky;
+      top:0;
+      background: linear-gradient(180deg, rgba(8,58,90,0.95), rgba(8,58,90,0.85));
+      backdrop-filter: blur(4px);
+      z-index:50;
+    }
+    .logo-wrap{display:flex;align-items:center;gap:12px}
+    .logo{height:68px}
+    .brand-title{font-weight:800;letter-spacing:2px;font-size:20px;color:var(--tatice-cream)}
+
+    /* Nav */
+    .nav{display:flex;gap:12px}
+    .nav button{
+      background:transparent;
+      border:0;
+      color:var(--tatice-cream);
+      padding:8px 14px;
+      font-weight:600;
+      cursor:pointer;
+      border-radius:10px;
+    }
+    .nav button:hover{background:var(--glass)}
+    .nav button.active{background:rgba(255,255,255,0.06); box-shadow:0 6px 18px rgba(0,0,0,0.35);}
+
+    /* Hero */
+    .hero{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:48px 20px;
+      gap:18px;
+    }
+    .hero .big-logo{max-width:560px;width:70%;height:auto}
+    .hero h1{margin:0;font-size:28px;font-weight:800;color:var(--tatice-cream)}
+    .hero p{margin:0;opacity:0.9}
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    section{display:none;padding:18px 0}
+    section.active{display:block}
+
+    /* Schedule & tables */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    th{font-weight:700}
+
+    /* Player card */
+    .player-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .player{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;cursor:pointer}
+    .player h3{margin:4px 0 0 0}
+    .player p{margin:6px 0 0 0;font-size:13px;opacity:0.9}
+
+    /* Footer */
+    footer{padding:24px;text-align:center;opacity:0.9}
+
+    /* Responsive */
+    @media(max-width:700px){
+      .logo{height:56px}
+      .hero h1{font-size:22px}
+      .brand-title{font-size:16px}
+    }
+
+    /* Simple modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+    .modal{background:var(--tatice-navy);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.06);max-width:720px;width:92%}
+    .modal .close{background:transparent;border:0;color:var(--tatice-cream);float:right;font-size:18px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-wrap">
+      <!-- 로고 이미지: 경로는 서버 / 파일 위치에 따라 바꿔주세요. 데모 환경에서는 /mnt/data/TATICE LOGO.jpg 사용 -->
+      <img class="logo" src="/mnt/data/TATICE LOGO.jpg" alt="TATICE logo">
+      <div>
+        <div class="brand-title">TATICE BASEBALL CLUB</div>
+        <div style="font-size:12px;opacity:0.85">공식 홈페이지</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="메인 메뉴">
+      <button data-target="home" class="active">홈</button>
+      <button data-target="schedule">경기 일정</button>
+      <button data-target="results">경기 결과</button>
+      <button data-target="players">선수 정보</button>
+      <button data-target="about">팀 소개</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero active">
+      <img class="big-logo" src="/mnt/data/TATICE LOGO.jpg" alt="TATICE logo big">
+      <h1>Welcome to TATICE - 우리의 열정, 우리의 경기</h1>
+      <p>여기는 TATICE 공식 홈페이지입니다. 상단 메뉴에서 경기 일정, 결과, 선수 정보를 확인하세요.</p>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <button onclick="goTo('schedule')" style="padding:10px 14px;border-radius:10px;border:0;background:var(--tatice-light);color:var(--tatice-navy);font-weight:700;cursor:pointer">다음 경기 보기</button>
+        <button onclick="goTo('players')" style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--tatice-cream);font-weight:700;cursor:pointer">선수단 보기</button>
+      </div>
+    </section>
+
+    <div class="container">
+      <section id="schedule" class="card">
+        <h2>경기 일정</h2>
+        <p>업데이트 날짜: <span id="schedule-updated">--</span></p>
+        <table id="schedule-table">
+          <thead>
+            <tr><th>날짜</th><th>상대</th><th>장소</th><th>시간</th><th>비고</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="results" class="card">
+        <h2>경기 결과</h2>
+        <table id="results-table">
+          <thead>
+            <tr><th>날짜</th><th>상대</th><th>스코어</th><th>하이라이트</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="players" class="card">
+        <h2>선수 정보</h2>
+        <div class="player-grid" id="player-grid"></div>
+      </section>
+
+      <section id="about" class="card">
+        <h2>팀 소개</h2>
+        <p>팀명: <strong>TATICE</strong></p>
+        <p>콘셉트: 팀 컬러와 로고를 중심으로 한 단합된 팀 운영.</p>
+        <p>문의: tatice@example.com</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> TATICE. All rights reserved.</small>
+  </footer>
+
+  <!-- 간단한 선수 모달 -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <button class="close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // 예시 데이터 (관리자는 이 배열을 서버/파일에서 불러오면 됩니다)
+    const schedule = [
+      {date:'2025-09-20', opponent:'Red Hawks', place:'사상구 야구장', time:'14:00', note:'리그 경기'},
+      {date:'2025-09-27', opponent:'Blue Waves', place:'용문구장', time:'11:00', note:'친선 경기'}
+    ];
+
+    const results = [
+      {date:'2025-09-13', opponent:'Green Lions', score:'5 - 3', highlight:'김도현 2루타 1개, 3득점'},
+      {date:'2025-09-06', opponent:'White Tigers', score:'2 - 6', highlight:'아쉬운 역전패'}
+    ];
+
+    const players = [
+      {no:1,name:'문성우',pos:'투수',bio:'우수한 제구력과 속구를 보유.'},
+      {no:2,name:'김시현',pos:'포수',bio:'리드 능력이 뛰어난 포수.'},
+      {no:3,name:'김동혁',pos:'1루수',bio:'파워 히터.'},
+      {no:4,name:'김광민',pos:'2루수',bio:'빠른 주력과 수비 범위.'},
+      {no:5,name:'김준영',pos:'3루수',bio:'정교한 송구가 장점.'}
+    ];
+
+    // 페이지 로드 시 표 채우기
+    function formatTable(){
+      const sbody = document.querySelector('#schedule-table tbody');
+      sbody.innerHTML = '';
+      schedule.forEach(s=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${s.date}</td><td>${s.opponent}</td><td>${s.place}</td><td>${s.time}</td><td>${s.note}</td>`;
+        sbody.appendChild(tr);
+      });
+      document.getElementById('schedule-updated').textContent = new Date().toLocaleDateString('ko-KR');
+
+      const rbody = document.querySelector('#results-table tbody');
+      rbody.innerHTML = '';
+      results.forEach(r=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.date}</td><td>${r.opponent}</td><td>${r.score}</td><td>${r.highlight}</td>`;
+        rbody.appendChild(tr);
+      });
+
+      const grid = document.getElementById('player-grid');
+      grid.innerHTML = '';
+      players.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'player';
+        card.innerHTML = `<strong>#${p.no} ${p.name}</strong><h3>${p.pos}</h3><p>${p.bio}</p>`;
+        card.onclick = ()=>openModal(p);
+        grid.appendChild(card);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }
+
+    // 네비게이션
+    document.querySelectorAll('.nav button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        switchSection(target);
+      })
+    });
+
+    function switchSection(id){
+      document.querySelectorAll('main section, .container section').forEach(s=>s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(el) el.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function goTo(id){
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+      const btn = document.querySelector(`.nav button[data-target='${id}']`);
+      if(btn) btn.classList.add('active');
+      switchSection(id);
+    }
+
+    // 모달
+    function openModal(player){
+      document.getElementById('modal-content').innerHTML = `<h2>#${player.no} ${player.name}</h2><p><strong>포지션:</strong> ${player.pos}</p><p>${player.bio}</p>`;
+      const modal = document.getElementById('modal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      const modal = document.getElementById('modal');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    // ESC키로 모달 닫기
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    // 초기화
+    formatTable();
+  </script>
+</body>
+</html>
